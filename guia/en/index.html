@@ -1,16 +1,23 @@
-<!doctype html>
+<!DOCTYPE html>
+<!--
+  English guide for the "Cabe no Meu Orçamento?" kit. Versions: en/ and es/.
+  Layout: confere-link/guia template (v2 standard). Numbers: kit/calculo.mjs and kit/tests/calculo.test.mjs (4 of 4 passing on December 12, 2026).
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cabe no Meu Orçamento? — Plan for a major expense</title>
-<meta name="description" content="Compare the cost, timeline, and monthly budget impact of a renovation, purchase, or project with a free simulator.">
-<meta property="og:title" content="Cabe no Meu Orçamento?">
-<meta property="og:description" content="See how much your renovation will cost and which month you can start.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabe no Meu Orçamento? — See if the expense or payment fits your budget every month</title>
+<meta name="description" content="Free simulator from INEMA. Before taking on a big expense or an installment plan, compare saving up and paying in full, doing it in stages, or paying in installments. See where your budget gets tight, month by month.">
+<meta property="og:title" content="Cabe no Meu Orçamento? — Spot tight months before you sign">
+<meta property="og:description" content="Does the payment fit today but squeeze your budget later? Simulate it month by month. Free at inema.club, right on the web.">
 <meta property="og:image" content="https://inematds.github.io/cabe-no-orcamento/guia/assets/banner-en.jpg">
 <link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/cabe-no-orcamento/guia/">
 <link rel="alternate" hreflang="en" href="https://inematds.github.io/cabe-no-orcamento/guia/en/">
 <link rel="alternate" hreflang="es" href="https://inematds.github.io/cabe-no-orcamento/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
@@ -49,7 +56,7 @@
   .topo{border-bottom:1px solid var(--line)}
   .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
-  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca{display:inline-flex;flex-wrap:wrap;align-items:center;gap:7px}
   .marca .logo{color:var(--amb-t)}
   .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
   .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
@@ -99,16 +106,7 @@
   .largo img{display:block;width:100%;height:auto}
   .largo.topo-sec{margin:0}
   .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
-
-  /* o que é: as duas letras */
-  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
-  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
-  .gemea.f{border-color:var(--bad);background:var(--badbg)}
-  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
-  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
-  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
-  .gemea.f .rot{color:var(--bad)}
-  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;vertical-align:middle}
 
   /* públicos */
   .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
@@ -125,16 +123,17 @@
   .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
   .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
   .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
-  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .quem{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
   .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
   .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
   .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
   .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
   .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
 
-  /* as 3 respostas: faixa com animação à esquerda */
+  /* the 3 options: band with the animation on the left */
   .jeitos-l{display:grid;gap:40px;margin-top:32px}
   .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jeito-l>*{min-width:0}
   .jl-txt{display:flex;flex-direction:column;gap:12px}
   .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
   .jl-txt h3{font-size:1.5rem;font-weight:800}
@@ -143,26 +142,27 @@
   .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
   .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
   .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
-  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
-  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
-  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
-  .letras{display:flex;flex-wrap:wrap;gap:3px}
-  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
-  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
-  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
-  .lt.cur .c{border-color:var(--amb)}
-  .lt.ok .c{color:var(--txt)}
-  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
-  .lt.imp .r{opacity:1}
-  .lt.esp .c{border-color:var(--amb);border-style:dashed}
-  .lt.esp .r{opacity:1;color:var(--mut)}
-  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
-  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .scan .ctl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;min-height:40px;padding:.25em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+  .leit{font:700 .98rem/1.4 Sora,sans-serif;min-height:2.8em;color:var(--txt)}
+  .graf{display:block;width:100%;height:auto;margin-top:6px}
+  .graf text{font-family:Inter,system-ui,sans-serif}
+  .g-eixo{stroke:var(--dash);stroke-width:1}
+  .g-meta{stroke:var(--txt);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+  .g-rot{fill:var(--mut);font-size:11px;font-weight:600}
+  .g-val{fill:var(--txt);font-size:12px;font-weight:700}
+  .g-tinta{fill:var(--tinta);font-size:11px;font-weight:700}
+  .g-badtxt{fill:var(--bad);font-size:12px;font-weight:700}
+  .g-col{fill:var(--fill)}
+  .g-marg{fill:var(--fill);opacity:.5}
+  .g-cin{fill:var(--dash)}
+  .g-ok{fill:var(--ok)}
+  .g-bad{fill:var(--bad)}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem/1.4 Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
   .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
-  .veredito.a{border-color:var(--amb);border-style:dashed}
   .veredito.k{border-color:var(--ok);color:var(--ok)}
-  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
-  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;max-width:100%;margin-top:48px;border:1px solid var(--line);border-radius:14px}
   .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
   .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
   .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
@@ -177,10 +177,6 @@
   .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
   .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
   .bloco p + p{margin-top:12px}
-  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
-  .msgs{display:grid;gap:10px;margin-top:6px}
-  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
-  .msg u{color:#53bdeb;text-decoration:underline}
   .lista{list-style:none;margin:0;padding:0}
   .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
   .lista li:first-child{border-top:none}
@@ -201,16 +197,8 @@
   .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
   .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
   .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
-
-  /* vídeos */
-  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
-  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
-  .short{margin:0}
-  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
-  .short img{width:100%;height:100%;object-fit:cover;display:block}
-  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
-  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+  #comecar .bloco a{overflow-wrap:anywhere}
+  .h-bot .cta + .mut,.fecho .cta + .mut{margin-top:12px}
 
   /* medido */
   .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
@@ -243,7 +231,7 @@
   @media (max-width:900px){
     .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
     .publicos{grid-template-columns:1fr}
-    .jeito-l{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:minmax(0,1fr)}
     .duas{grid-template-columns:1fr}
     .numeros{grid-template-columns:1fr 1fr}
     .menu{display:none}
@@ -256,87 +244,513 @@
     .passo,.bloco{padding:18px}
     .quem{grid-template-columns:1fr;gap:7px}
     .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
-    .videos{grid-template-columns:1fr 1fr;gap:12px}
     .numeros{grid-template-columns:1fr}
     .pedido-barra .btn{width:100%}
-    .gemea .letra{font-size:3.2rem}
-    .lt{min-width:22px}
-    .lt .c{font-size:1.1rem}
+    .scan{padding:10px 10px 14px}
   }
   @media (max-width:640px){
     .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
     .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
   }
-
-#verificar{scroll-margin-top:85px}
-#verificar .verificador-campo{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:8px 0 12px}
-#verificar label{font-weight:600}
-#verificar input{flex:1 1 240px;min-width:0;width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--txt);font:inherit}
-#verificar input:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
-#verificar .btn{cursor:pointer}
-#resultado-verificador{margin-top:16px;overflow-wrap:anywhere}
-#resultado-verificador:empty,#resultado-verificador strong:empty,#resultado-verificador p:empty{display:none}
-#resultado-verificador p{white-space:pre-wrap;margin:6px 0 0}
-.demonstracao{display:grid;gap:12px;margin-top:24px}.demonstracao summary{cursor:pointer}.demonstracao details{padding:18px;border:1px solid var(--line);border-radius:14px}.demonstracao details p{padding-top:10px}.passos-cno{padding-left:1.25em;display:grid;gap:22px}.passos-cno p{margin-top:6px}.frame-cno{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}</style>
+</style>
 </head>
 <body>
+
 <div class="topo"><div class="wrap">
-  <span class="marca"><a class="logo" href="#top">Cabe no Meu Orçamento?</a><a class="inema" href="https://inema.club/">INEMA.CLUB</a></span>
-  <nav class="menu" aria-label="Sections"><a href="#jeitos">Scenarios</a><a href="#comecar">Try it out</a><a href="#video">Videos</a></nav>
-  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" href="./" aria-current="true">EN</a><a href="../es/">ES</a></span>
+  <span class="marca">
+    <a class="logo" href="#top">🧮 Cabe no Meu Orçamento?</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections">
+    <a href="#jeitos">3 options</a><a href="#importantes">Key questions</a><a href="#comecar">Try it</a><a href="#prova">Measured</a>
+  </nav>
+  <span class="lang" aria-label="Language">
+    <a href="../">PT</a>
+    <a class="on" href="./" aria-current="true">EN</a>
+    <a href="../es/">ES</a>
+  </span>
 </div></div>
+
+<!-- ========== HERO ========== -->
 <header class="hero" id="top"><div class="wrap">
-  <div class="h-top"><h1><span class="marcao"><span class="nm">Cabe no Meu Orçamento?</span></span><span class="manchete"><span class="l">Planning a renovation?</span><span class="l">Add up all the costs.</span><span class="l"><em>See when you can start.</em></span></span></h1>
-  <p class="lead">Compare saving up, doing the work in stages, and paying in installments. Find out how much you need to set aside and which months could stretch your budget.</p></div>
-  <figure class="f2"><img src="../assets/banner-en.jpg" alt="Cabe no Meu Orçamento?" width="1280" height="720"></figure>
-  <div class="h-bot"><div class="cta"><a class="btn" href="../../kit/">Simulate my expense</a><a class="btn ghost" href="#comecar">How to use it</a></div>
-  <p>The simulator is in Portuguese.</p>
-  <ul class="fatos"><li>Free, with no sign-up required.</li><li>Your figures stay in your browser.</li><li>Using an AI assistant is optional.</li></ul></div>
-  <figure class="f1"><img src="../assets/hero.jpg" alt="Calculator and tape measure on a kitchen countertop" width="1280" height="720"></figure>
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="nm">Cabe no Meu Orçamento?</span> <span class="esp">Free month-by-month simulator for big expenses and installments</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">Your payment fits today.</span> <span class="l">By month 5, it pinches.</span> <span class="l"><em>See it before you sign.</em></span></span>
+    </h1>
+    <p class="lead">Before you take on a large expense or an installment payment, Cabe no Meu Orçamento? shows you, month by month, whether it fits every month, not just the first one. You compare saving up and paying in full, doing it in stages, or paying in installments.</p>
+  </div>
+  <figure class="f2"><img src="../assets/banner-en.jpg" alt="Cabe no Meu Orçamento? Plan a big expense. Add up the costs, see when you can afford it, and compare 3 options for saving up, doing it in stages, or paying in installments." width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="../../kit/">Simulate my expense
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a class="btn ghost" href="#jeitos">See the 3 options</a>
+    </div>
+    <p class="mut">The simulator is in Portuguese.</p>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free and no sign-up required. Opens in the browser on your phone or computer.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The calculations run in your browser. Using AI is optional.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>4 of 4 calculation tests passed on December 12, 2026, including a check for the squeeze in month 5.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="../assets/hero.jpg" alt="A calculator and tape measure on a kitchen counter" width="1280" height="720"></figure>
 </div></header>
+
 <main>
+
+<!-- ========== IN ONE SENTENCE ========== -->
 <section id="resumo"><div class="wrap"><div class="col">
-<p class="kicker">In a nutshell</p><h2>See what it costs and when you can afford it</h2>
-<p class="frase">Planning a renovation, a major purchase, or another project? This tool uses the total cost, the money you already have available for the project, and what you have left each month to compare ways to pay. Open it in your browser, enter your figures, and get a projection you can download.</p>
+  <p class="kicker">In one sentence</p>
+  <p class="frase"><strong>Before you take on a large expense or an installment payment, you want to know whether it fits every month, not just the first one.</strong> Cabe no Meu Orçamento? is a free simulator that compares three options.</p>
+  <ul class="tres-j">
+    <li><b>Save up and pay in full</b> to see which month you’ll have enough to cover the total cost.</li>
+    <li><b>Do it in stages</b> to see what the first stage costs and when you can start.</li>
+    <li><b>Simulate installments</b> to see the total you’ll pay and which months the payment exceeds the money you have left over.</li>
+  </ul>
+  <p class="mut">Open it in your browser, replace the example with your own numbers, and download the month-by-month projection if you like. Use it for a renovation, a big purchase, or any other project.</p>
 </div></div></section>
-<section id="quem"><div class="wrap"><p class="kicker">Who it’s for</p><h2>Anyone with a major expense coming up</h2>
-<div class="demonstracao"><article class="bloco"><h3>If you’re renovating your home</h3><p>Decide what needs to be done now and what can wait.</p></article>
-<article class="bloco"><h3>If you’re considering a major purchase</h3><p>Compare how long it would take to save up with how installment payments would affect your bills over the coming months.</p></article></div>
+
+<!-- ========== WHO IT’S FOR ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Who it’s for</p>
+  <h2>It’s for you if…</h2>
+  <div class="publicos">
+    <article class="pub"><img class="quem-img" src="../assets/quem-reforma.jpg" alt="A woman measures a kitchen wall during a renovation and checks the budget on her phone" loading="lazy" width="760" height="506">
+      <h3>You’re renovating your home</h3>
+      <p>You want to know what everything costs, including labor and delivery, and what you can do now or leave for later.</p>
+      <p class="usa">Uses: <b>the total cost and the stages</b></p></article>
+    <article class="pub"><img class="quem-img" src="../assets/quem-compra.jpg" alt="A man around 45 compares prices on his phone next to a new refrigerator in a store" loading="lazy" width="760" height="506">
+      <h3>You’re planning a big purchase</h3>
+      <p>Maybe it’s a fridge, a car, or a course. You want to see which month you’ll have enough saved and whether it makes more sense to wait or pay in installments.</p>
+      <p class="usa">Uses: <b>saving up and paying in full</b></p></article>
+    <article class="pub"><img class="quem-img" src="../assets/quem-parcela.jpg" alt="A woman checks an installment offer with a calculator at her table at home" loading="lazy" width="760" height="506">
+      <h3>You’ve received an installment offer</h3>
+      <p>Before you sign, you want to see what you’ll pay in total and which months the payment squeezes your budget.</p>
+      <p class="usa">Uses: <b>simulating installments</b></p></article>
+  </div>
 </div></section>
-<section id="passos"><div class="wrap"><figure class="largo topo-sec"><img src="../assets/banner-grade-en.jpg" alt="Steps for planning an expense" loading="lazy"></figure><hr class="risco">
-<p class="kicker">How it works</p><h2>From estimating costs to comparing options</h2>
-<ol class="passos-cno"><li><h3>List your costs</h3><p>Include labor, delivery, and installation. If you want to split the purchase into stages, mark the items you’ll need in the first stage.</p></li>
-<li><h3>Enter how much you have left each month</h3><p>Use the amount you can set aside for the project after paying your bills and accounting for your other goals. Include extra expenses in the months they’re due.</p></li>
-<li><h3>See what fits your budget</h3><p>Check which month you’ll reach your goal, how much the installment plan costs in total, and when your budget first starts to get tight.</p></li></ol>
+
+<!-- ========== HOW IT WORKS ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="../assets/banner-grade-en.jpg" alt="Steps for planning a big expense include listing the costs, entering how much money you have left over, and comparing your options" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">How it works</p>
+  <h2>Go from budget to comparison in 3 steps</h2>
+  <p class="sub">You do steps 1 and 2. The simulator does the math right away.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>List your costs</h3></header>
+      <div class="quem"><span class="tag">You</span><p>Enter each item and its cost, including labor, delivery, and installation. Mark what goes in the first stage and enter a buffer for unexpected costs (the example uses 10%).</p></div>
+      <p class="porque"><span>Why</span>The sticker price rarely covers everything. The extras can squeeze your budget later.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>Enter how much you can set aside</h3></header>
+      <div class="quem"><span class="tag">You</span><p>Enter what you’ve already saved for the project and how much money you have left over each month after bills and other goals. If you have an extra expense, enter it in the month it’s due.</p></div>
+      <p class="porque"><span>Why</span>An installment payment that fits on average may not fit in the month with the extra expense. In one kit test, an installment payment of R$700 fits within the R$750 you have left over until an expense of R$1,000 comes up in month 5. That’s when it gets tight.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>The simulator compares your options</h3></header>
+      <div class="quem"><span class="tag prog">Simulator</span><p>Shows how much you’d have saved each month if you kept saving, and when you could start the first stage. If you enter an installment offer, it shows the total you’d pay and the first month the payment exceeds the money you have left over.</p></div>
+      <div class="quem"><span class="tag">You</span><p>Decide with the numbers in front of you. You can download the projection or copy the prompt to review your items with the AI assistant you already use.</p></div>
+      <p class="porque"><span>Why</span>Seeing which month gets tight before you sign gives you time to negotiate the down payment, change the term, or wait.</p>
+    </article>
+  </div>
 </div></section>
-<section id="jeitos"><div class="wrap"><p class="kicker">Three options</p><h2>What changes depending on how you pay</h2>
-<div class="demonstracao">
-<details><summary>Save up and pay in full</summary><p>You’ll see which month you’d have enough to cover the full cost. Use that date to decide whether the project can wait.</p></details>
-<details><summary>Do it in stages</summary><p>You’ll see how much your priority items cost and when you can afford them. In the example, the first stage costs R$ 6.600, including the buffer for unexpected costs.</p></details>
-<details><summary>Simulate installment payments</summary><p>Enter the terms of a fixed-installment offer to see how much you’d pay in total, how much you’d have left each month, and whether the down payment exceeds your savings.</p></details>
+
+<!-- ========== THE 3 OPTIONS ========== -->
+<section id="jeitos"><div class="wrap">
+  <p class="kicker">The 3 options</p>
+  <h2>What you’ll see when you save up, do it in stages, or pay in installments</h2>
+  <p class="sub">Each animation uses the kit example with R$12,000 in costs, a 10% buffer, R$3,000 already saved, and R$750 left over each month.</p>
+  <div class="jeitos-l">
+
+    <article class="jeito-l">
+      <div class="scan" data-cena="1">
+        <div class="ctl"><span class="exemplo">kit example</span><button type="button" data-btn>Pause</button></div>
+        <p class="leit" data-leit aria-hidden="true"></p>
+        <svg class="graf" viewBox="0 0 360 200" role="img" aria-label="Bars show savings month by month. Savings start at R$3,000 and grow by R$750 each month. They pass the R$13,200 goal in month 14, reaching R$13,500."></svg>
+        <p class="veredito k">You reach the R$13,200 goal in month 14 (R$13,500 saved).</p>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Option 1</p>
+        <h3>Save up and pay in full</h3>
+        <p class="bom">You see which month your savings cover the total cost.</p>
+        <p>The simulator starts with what you’ve saved and adds the money you have left over each month. In the example, R$3,000 + R$750 per month gets you past the R$13,200 goal in month 14. Knowing when you’ll have enough helps you decide if the project can wait.</p>
+        <p class="analogia"><b>Think of a piggy bank</b> with a picture of what you want taped to it. You know how much more you need and which month you’ll have enough.</p>
+        <ul class="chips"><li>month you reach your goal</li><li>no interest</li><li>you’ll need to wait</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="scan" data-cena="2">
+        <div class="ctl"><span class="exemplo">kit example</span><button type="button" data-btn>Pause</button></div>
+        <p class="leit" data-leit aria-hidden="true"></p>
+        <svg class="graf" viewBox="0 0 360 186" role="img" aria-label="Of the R$12,000 in items, the first stage includes R$6,000 in priorities. A 10% buffer brings that to R$6,600. Savings pass that amount in month 5, reaching R$6,750."></svg>
+        <p class="veredito k">You can cover the R$6,600 first stage in month 5. The other R$6,600 can wait.</p>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Option 2</p>
+        <h3>Do it in stages</h3>
+        <p class="bom">You start with what takes priority without waiting until you have the full amount.</p>
+        <p>Mark the items for the first stage and the simulator adds the buffer. In the example, furniture and assembly (R$6,000) + 10% comes to R$6,600, which you can cover in month 5. Appliances (R$4,800) and installation and delivery (R$1,200) go in the next stage.</p>
+        <p class="analogia"><b>Think of furnishing a new home</b> one room at a time. Get the kitchen working first, then furnish the living room when you can pay for it without taking on debt.</p>
+        <ul class="chips"><li>cost of the first stage</li><li>month you can afford it</li><li>what can wait</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="scan" data-cena="3">
+        <div class="ctl"><span class="exemplo">kit example</span><button type="button" data-btn>Pause</button></div>
+        <p class="leit" data-leit aria-hidden="true"></p>
+        <svg class="graf" viewBox="0 0 360 276" role="img" aria-label="The R$4,000 down payment exceeds the R$3,000 saved. Then 12 installments of R$980 with R$750 left over each month leave a monthly shortfall of R$230, and the project balance falls to −R$3,760. The total paid is R$15,760, which is R$2,560 more than the R$13,200 cost of paying in full."></svg>
+        <p class="veredito s">The budget is tight starting with the down payment, with −R$230 in each of the 12 months. The offer costs R$2,560 more than saving up and paying in full.</p>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Option 3</p>
+        <h3>Simulate installments</h3>
+        <p class="bom">You see the total you’ll pay and the first month the payment exceeds the money you have left over.</p>
+        <p>Enter the offer details, including the down payment, the fixed installment amount, and the number of installments. In the example, the R$4,000 down payment already exceeds the R$3,000 saved. Each R$980 installment is R$230 more than the R$750 left over that month. You end up paying R$15,760, which is R$2,560 more than the R$13,200 you’d pay in full (the total cost in the example, including the buffer).</p>
+        <p class="analogia"><b>Think of a store offering</b> "12 payments of R$980." It might seem manageable until you compare each payment with the money you have left over that month.</p>
+        <ul class="chips"><li>total paid</li><li>how much extra it costs</li><li>first tight month</li></ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="tabela-wrap" tabindex="0" role="region" aria-label="Compare the three options">
+  <table class="tabela">
+    <thead><tr><th></th><th>Save up and pay in full</th><th>Do it in stages</th><th>Simulate installments</th></tr></thead>
+    <tbody>
+      <tr><th>What you enter</th><td>total cost, amount saved, and money left over each month</td><td>first-stage items and a buffer for unexpected costs</td><td>down payment, fixed installment amount, and number of installments</td></tr>
+      <tr><th>What you see</th><td>month you reach your goal</td><td>cost and timing of the first stage</td><td>total paid and tight months</td></tr>
+      <tr><th>In the kit example</th><td>R$13,200 in month 14</td><td>R$6,600 in month 5</td><td>R$15,760, with a shortfall starting at the down payment</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<!-- ========== KEY QUESTIONS ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Key questions</p>
+  <h2>Two questions to ask before you decide</h2>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>1</span>What’s often left out of the price?</h3>
+  <p class="sub">Think about what happens after delivery. A new appliance might need to be installed, or you might need to update an outlet or change the plumbing. In the kit example, installation and delivery account for R$1,200 of the R$12,000.</p>
+  <p class="analogia"><b>Think of a fridge at the store.</b> Delivery and a new outlet can cost extra. The simulator adds everything up before showing whether it fits your budget.</p>
+  </div>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>2</span>How can AI help here?</h3>
+  <p class="sub">The simulator creates a prompt you can copy with the items you entered. Paste it into your assistant to review costs, ask questions, and explore what could happen. Check the suggestions, then rerun the calculation with the numbers you’ve confirmed.</p>
+  <p class="analogia"><b>It’s like showing your budget to a friend who’s renovated before.</b> They can remind you of things you missed, and you get to decide what goes into the final budget.</p>
+  </div>
+</div></section>
+
+<!-- ========== BEFORE YOU START ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Before you start</p>
+  <h2>What you need to have and what the simulator doesn’t promise</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>What you’ll need</h3>
+      <ul class="lista sim">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Cost estimates.</strong><span>Include labor, delivery, installation, and a buffer for unexpected costs.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>What you’ve saved and what you have left over each month.</strong><span>Count only money available for the project after bills, other goals, and emergency savings.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>The installment offer, if you have one.</strong><span>Include the down payment and any upfront fees, the installment amount, and the number of installments.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>A browser.</strong><span>Use it on your phone or computer for free, with no sign-up.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>The simulator doesn’t promise</h3>
+      <ul class="lista">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>Market prices.</strong><span>The simulator uses the numbers you enter. The example uses sample figures.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>Calculate the interest on the offer.</strong><span>The simulator uses the fixed payment the store quotes. Ask the seller to confirm the total effective cost (CET, as Brazilian lenders call it), which includes interest and financing fees.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>Recommend a bank or financial product.</strong><span>The AI prompt also asks it to avoid making any such recommendations.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== TRY IT ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">Try it</p>
+  <h2>Start with the example, then enter your own numbers</h2>
+  <ol class="tres">
+    <li><p>Open the <a href="../../kit/">simulator</a> and run the kitchen example using <b>Comparar caminhos</b> (Compare options).</p></li>
+    <li><p>Replace the items and amounts with your own and compare again.</p></li>
+    <li><p>Download the month-by-month projection or copy the prompt to review your plan with an AI assistant.</p></li>
+  </ol>
+  <div class="cta" style="margin-top:22px"><a class="btn" href="../../kit/">Open the simulator</a></div>
+  <p class="mut">The simulator is in Portuguese.</p>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>Want your AI assistant to walk you through it? Paste this prompt into Claude Code or Codex.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+    </div>
+<pre id="pedidoTxt">Read the repository at https://github.com/inematds/cabe-no-orcamento (the README and the kit folder). Explain in plain language what the simulator calculates and what it doesn’t calculate. Wait for my approval before installing or changing anything. Once I approve, download the kit to a folder of mine, run the tests, show me that they passed, and open the simulator in my browser. Then help me enter my own numbers for the expense items, what I’ve already saved, the money I have left over each month, and the installment offer if I have one. Finally, tell me which month I can afford each option and which month the installment squeezes my budget. Don’t ask for banking details or recommend financial products.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Want to use it without installing anything?</h3><p class="mut">Open the <a href="../../kit/">online simulator</a>. The calculations run in your browser, and your numbers stay there.</p></div>
+    <div class="bloco"><h3>Where can I download it?</h3><p class="mut">There’s no installer. Use the online version or download the project and run it on your computer by following the steps in the README. The project is in the <a href="https://github.com/inematds/cabe-no-orcamento" target="_blank" rel="noopener">github.com/inematds/cabe-no-orcamento</a> repository.</p></div>
+    <div class="bloco"><h3>Where are the technical details?</h3><p class="mut">The commands and tests are in the <a href="https://github.com/inematds/cabe-no-orcamento#instala%C3%A7%C3%A3o-t%C3%A9cnica" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/cabe-no-orcamento/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+  </div>
 </div></div></section>
-<section id="importantes"><div class="wrap"><p class="kicker">Key questions</p><h2>What to check before you decide</h2>
-<div class="demonstracao"><article class="bloco"><h3>1. What’s often left out of the price?</h3><p>Think about what happens after delivery. A new appliance may need professional installation, a different outlet, or changes to the plumbing.</p></article>
-<article class="bloco"><h3>2. What can AI help with?</h3><p>The simulator creates a prompt you can copy with the items you entered. Paste it into your assistant to review costs, ask questions, and explore scenarios. Check the suggestions and rerun the numbers using the figures you’ve confirmed.</p></article></div>
+
+<!-- ========== VIDEOS ========== -->
+<!-- VIDEO: reexibir a seção, o menu e o botão quando os vídeos forem publicados -->
+<section id="video" hidden><div class="wrap">
+  <p class="kicker">Videos</p>
+  <h2>How to use the kit</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
 </div></section>
-<section id="precisa"><div class="wrap"><p class="kicker">Before you start</p><h2>Have your figures handy</h2><p>Gather your quotes and note what you have left each month and how much you’ve already set aside for the project. Allow a buffer for unexpected costs. If you have an installment offer, check the down payment, any upfront fees, the amount of each installment, and the number of payments.</p></div></section>
-<section id="comecar"><div class="wrap"><p class="kicker">Try it out</p><h2>Start with the example, then enter your own figures</h2>
-<ol class="passos-cno"><li>Open the simulator and run the kitchen renovation example.</li><li>Replace the example items and amounts with your own and compare the scenarios.</li><li>Download the monthly projection or copy the prompt to review your plan with an AI assistant.</li></ol>
-<div class="cta"><a class="btn" href="../../kit/">Open the simulator</a><a class="btn ghost" href="../../PLAYBOOK.md">Build it from scratch</a></div>
-<p>The simulator is in Portuguese.</p>
+
+<!-- ========== TEST RESULTS ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Measured</p>
+  <h2>What the kit’s tests confirmed</h2>
+  <div class="numeros">
+    <div class="numero"><b>4 of 4</b><span>automated calculation tests passing on December 12, 2026: sum with a buffer, time to reach the goal and complete the stage, an installment payment of R$700 that gets tight in month 5 because of an extra expense, a down payment greater than the amount saved, and a goal already reached.</span></div>
+    <div class="numero"><b>Month 14</b><span>to reach the R$13,200 goal (R$12,000 + 10%) with R$3,000 saved and R$750 per month.</span></div>
+    <div class="numero"><b>Month 5</b><span>to cover the R$6,600 first stage (R$6,000 in priorities + 10%) in the same example.</span></div>
+    <div class="numero"><b>R$15,760</b><span>total for the offer with a R$4,000 down payment and 12 installments of R$980. The test flags a shortfall at the down payment.</span></div>
+  </div>
+  <p class="sub" style="font-size:.93rem">Source: <a href="https://github.com/inematds/cabe-no-orcamento/blob/main/kit/tests/calculo.test.mjs" target="_blank" rel="noopener">kit tests</a> run on December 12, 2026. These are simulation results, not market prices.</p>
 </div></section>
-<section id="video"><div class="wrap"><p class="kicker">Videos</p><h2>How to use the kit</h2>
-<p class="sub video-pendente">The first video walks through the kitchen example. You can use the simulator while it is in production.</p>
-<!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+
+<!-- ========== QUESTIONS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Questions</p>
+  <h2>Before you run a simulation</h2>
+  <div class="faq">
+    <details><summary>Do I need to know how to code?</summary><p>No. Open the simulator in your browser, replace the example numbers with your own, and click Comparar caminhos (Compare options).</p></details>
+    <details><summary>Can I use it without an AI account?</summary><p>Yes. The calculation runs in your browser. You can use AI if you’d like help reviewing your list of items.</p></details>
+    <details><summary>Can I use it for a different purchase?</summary><p>Yes. Replace the example items with your own and enter how much money you have left over each month for your project.</p></details>
+    <details><summary>What’s in the downloaded file?</summary><p>A CSV file (opens in Excel or Google Sheets) showing how much money you have left over each month, how much you’ve saved, and how the installments you entered affect your budget.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== CLOSING ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>Have you ever signed up for a payment plan that squeezed your budget later?</h2>
+  <p>The Cabe no Meu Orçamento? simulator is free at <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, right on the web.</p>
+  <div class="cta"><a class="btn" href="../../kit/">Run a simulation</a></div>
+  <p class="mut">The simulator is in Portuguese.</p>
+  <p class="tresv"><a href="https://github.com/inematds/cabe-no-orcamento/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build it from scratch (playbook)</a><a href="https://github.com/inematds/cabe-no-orcamento" target="_blank" rel="noopener">The kit on GitHub</a></p>
 </div></section>
-<section id="prova"><div class="wrap"><p class="kicker">Tested example</p><h2>A simulated renovation costing R$ 13.200</h2><p>The kit’s tests cover a scenario with R$ 12.000 in expenses, a 10% buffer for unexpected costs, R$ 3.000 already saved, and R$ 750 set aside each month. You reach the full savings goal in month 14. The first stage costs R$ 6.600 and fits your budget in month 5.</p></div></section>
-<section id="perguntas"><div class="wrap"><p class="kicker">Questions</p><h2>What to know before you run a simulation</h2>
-<div class="demonstracao"><details><summary>Can I use it without an AI account?</summary><p>Yes. The calculations run in your browser. You can use AI if you’d like help reviewing your list of items.</p></details>
-<details><summary>Can I use it for a different purchase?</summary><p>Yes. Replace the example items and enter the amount you can set aside for your project each month.</p></details>
-<details><summary>What’s in the downloaded file?</summary><p>A month-by-month projection showing what you have left, how much you’ve saved, and how the installment payments you entered affect your budget.</p></details></div>
-</div></section>
-<section class="fecho"><div class="wrap"><h2>Which expense do you want to plan for first?</h2><p>The simulator is free to use in your browser at inema.club.</p><div class="cta"><a class="btn" href="../../kit/">Run a simulation</a></div><p>The simulator is in Portuguese.</p></div></section>
+
 </main>
-<footer><div class="wrap"><p>INEMA · Practical financial education</p></div></footer>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Cabe no Meu Orçamento? · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/cabe-no-orcamento" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+
+<script>
+/* Interface text (English version) */
+function brl(v){ var s=String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g,','); return (v<0?'−':'')+'R$'+s; }
+var T={temaClaro:'Light theme',temaEscuro:'Dark theme',copiado:'Copied',avisoCopiado:'Prompt copied.',selecione:'Select and copy the text',pausar:'Pause',repetir:'Replay',
+  mes:'month', meta:'goal',
+  l1:function(m,v){ return 'Month '+m+' · '+brl(v)+' saved'; },
+  itens:'Example items · '+brl(12000), prio:'priority '+brl(6000), etapa:'1st stage = priority + 10%', guardMes:'Savings by month',
+  l2a:'Priority '+brl(6000)+' + 10% = '+brl(6600),
+  l2:function(m,v){ return 'Month '+m+' · '+brl(v)+' saved'; },
+  guardado:'Saved', entrada:'Down payment', porMes:brl(-230)+' per month', falta:brl(1000)+' short', caixa:'Project', caixa2:'balance', avista:'Paid in full', proposta:'Offer',
+  l3a:'Down payment of '+brl(4000)+' > '+brl(3000)+' saved',
+  l3m0:'Month 0 · the down payment leaves a balance of '+brl(-1000),
+  l3:function(m,c){ return 'Month '+m+' · '+brl(750)+' − '+brl(980)+' = '+brl(-230)+' · balance '+brl(c); },
+  l3c:'Total paid '+brl(15760)+' · paid in full '+brl(13200)};
+(function(){
+  var K='cabe-no-orcamento-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+</script>
+<script>
+/* The 3 options, drawn from the kit's numbers (kit/calculo.mjs, test example).
+   A single rAF loop for the page, paused off screen; reduced motion = final frame, still. */
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mk(tag,at,pai,txt){ var e=document.createElementNS(NS,tag); for(var k in at) e.setAttribute(k,at[k]); if(txt!=null) e.textContent=txt; pai.appendChild(e); return e; }
+  function cl(x){ return x<0?0:x>1?1:x; }
+  /* kit example: items 12,000 (priority 6,000), 10% buffer, saved 3,000, left over 750; offer 4,000 + 12 x 980 */
+  var GUARD=3000, SOBRA=750, MARG=10, ITENS=[6000,4800,1200], PRIO=6000, ENTR=4000, PARC=980, NPARC=12;
+  var META=Math.round(ITENS.reduce(function(a,b){return a+b;},0)*(1+MARG/100));   /* 13,200 */
+  var ETAPA=Math.round(PRIO*(1+MARG/100));                                         /* 6,600 */
+  function mesAte(alvo){ var m=0; while(GUARD+SOBRA*m<alvo) m++; return m; }        /* 14 e 5 */
+  var M1=mesAte(META), M2=mesAte(ETAPA), TOTAL3=ENTR+PARC*NPARC;                     /* 15,760 */
+
+  /* Option 1: savings columns, month by month, against the goal line */
+  function cena1(svg){
+    var X0=44, BASE=172, TOP=24, MAX=14000, PASSO=20.8, W=15, ST=450, GR=350;
+    function h(v){ return (BASE-TOP)*v/MAX; }
+    mk('line',{x1:X0-4,x2:354,y1:BASE,y2:BASE,'class':'g-eixo'},svg);
+    var ym=BASE-h(META);
+    mk('line',{x1:X0-4,x2:354,y1:ym,y2:ym,'class':'g-meta'},svg);
+    mk('text',{x:354,y:ym-7,'text-anchor':'end','class':'g-val'},svg,T.meta+' '+brl(META));
+    mk('text',{x:0,y:BASE+15,'class':'g-rot'},svg,T.mes);
+    var cols=[];
+    for(var m=0;m<=M1;m++){
+      var x=X0+m*PASSO;
+      cols.push(mk('rect',{x:x,width:W,y:BASE,height:0,rx:2,'class':'g-col'},svg));
+      mk('text',{x:x+W/2,y:BASE+15,'text-anchor':'middle','class':'g-rot'},svg,String(m));
+    }
+    return {total:10000, draw:function(t){
+      for(var m=0;m<=M1;m++){
+        var p=cl((t-m*ST)/GR), hh=h(GUARD+SOBRA*m)*p;
+        cols[m].setAttribute('y',BASE-hh); cols[m].setAttribute('height',hh);
+        cols[m].setAttribute('class',(GUARD+SOBRA*m>=META&&p>=1)?'g-ok':'g-col');
+      }
+      var mm=Math.min(M1,Math.floor(t/ST));
+      return {leit:T.l1(mm,GUARD+SOBRA*mm), fim:t>=M1*ST+GR};
+    }};
+  }
+
+  /* Option 2: the block of items cut into priority + 10%, and savings passing the mark */
+  function cena2(svg){
+    var X0=30, S=300/META, IN=2800, MS=700;
+    mk('text',{x:X0,y:16,'class':'g-rot'},svg,T.itens);
+    var segs=[], x=X0;
+    ITENS.forEach(function(v,i){
+      var g=mk('g',{opacity:0},svg);
+      mk('rect',{x:x,y:24,width:v*S-2,height:28,rx:3,'class':i===0?'g-col':'g-cin'},g);
+      if(i===0) mk('text',{x:x+6,y:42,'class':'g-tinta'},g,T.prio);
+      if(i===1) mk('text',{x:x+6,y:42,'class':'g-val'},g,brl(v));
+      segs.push(g); x+=v*S;
+    });
+    var g2=mk('g',{opacity:0},svg);
+    mk('text',{x:X0,y:80,'class':'g-rot'},g2,T.etapa);
+    mk('rect',{x:X0,y:88,width:PRIO*S,height:22,rx:3,'class':'g-col'},g2);
+    var marg=mk('rect',{x:X0+PRIO*S,y:88,width:0,height:22,'class':'g-marg'},g2);
+    var mval=mk('text',{x:X0+ETAPA*S+6,y:104,'class':'g-val',opacity:0},g2,brl(ETAPA));
+    var marca=mk('line',{x1:X0+ETAPA*S,x2:X0+ETAPA*S,y1:84,y2:172,'class':'g-meta',opacity:0},svg);
+    var g3=mk('g',{opacity:0},svg);
+    mk('text',{x:X0,y:136,'class':'g-rot'},g3,T.guardMes);
+    var gb=mk('rect',{x:X0,y:144,width:0,height:22,rx:3,'class':'g-col'},g3);
+    var gv=mk('text',{x:X0,y:160,'class':'g-val'},g3,'');
+    return {total:10000, draw:function(t){
+      segs.forEach(function(g,i){ g.setAttribute('opacity',cl((t-i*450)/350)); });
+      g2.setAttribute('opacity',cl((t-1500)/400));
+      var pm=cl((t-1900)/500);
+      marg.setAttribute('width',(ETAPA-PRIO)*S*pm); mval.setAttribute('opacity',pm); marca.setAttribute('opacity',pm);
+      g3.setAttribute('opacity',cl((t-IN+300)/300));
+      var k=Math.min(M2,Math.max(0,(t-IN)/MS)), v=GUARD+SOBRA*k, mm=Math.floor(k);
+      gb.setAttribute('width',v*S); gb.setAttribute('class',v>=ETAPA?'g-ok':'g-col');
+      gv.setAttribute('x',X0+v*S+6); gv.textContent=brl(GUARD+SOBRA*mm);
+      return {leit:t<IN?T.l2a:T.l2(mm,GUARD+SOBRA*mm), fim:t>=IN+M2*MS};
+    }};
+  }
+
+  /* Option 3: down payment larger than savings, negative balance each month, total against paying in full */
+  function cena3(svg){
+    var X0=88, SA=0.05, Z=94, SB=85/(ENTR-GUARD+(PARC-SOBRA)*NPARC), PB=20.5, SC=262/TOTAL3;
+    var A0=0, B0=2000, BS=500, C0=B0+(NPARC+1)*BS+300;
+    mk('text',{x:0,y:25,'class':'g-rot'},svg,T.guardado);
+    var gA=mk('rect',{x:X0,y:14,width:0,height:14,rx:2,'class':'g-col'},svg);
+    var gAv=mk('text',{x:X0+GUARD*SA+6,y:25,'class':'g-val',opacity:0},svg,brl(GUARD));
+    mk('text',{x:0,y:49,'class':'g-rot'},svg,T.entrada);
+    var eA=mk('rect',{x:X0,y:38,width:0,height:14,rx:2,'class':'g-cin'},svg);
+    var eR=mk('rect',{x:X0+GUARD*SA,y:38,width:0,height:14,'class':'g-bad'},svg);
+    var eAv=mk('text',{x:X0+ENTR*SA+6,y:49,'class':'g-val',opacity:0},svg,brl(ENTR));
+    var falta=mk('text',{x:X0+GUARD*SA,y:68,'class':'g-badtxt',opacity:0},svg,T.falta);
+    mk('text',{x:0,y:110,'class':'g-rot'},svg,T.caixa);
+    mk('text',{x:0,y:124,'class':'g-rot'},svg,T.caixa2);
+    mk('line',{x1:X0-2,x2:356,y1:Z,y2:Z,'class':'g-eixo'},svg);
+    var pm=mk('text',{x:356,y:Z-5,'text-anchor':'end','class':'g-badtxt',opacity:0},svg,T.porMes);
+    var cols=[];
+    for(var m=0;m<=NPARC;m++){
+      var x=X0+m*PB;
+      cols.push(mk('rect',{x:x,y:Z,width:14,height:0,'class':'g-bad'},svg));
+      if(m===0||m===6||m===NPARC) mk('text',{x:x+7,y:Z+100,'text-anchor':'middle','class':'g-rot'},svg,String(m));
+    }
+    mk('text',{x:0,y:Z+100,'class':'g-rot'},svg,T.mes);
+    mk('text',{x:0,y:222,'class':'g-rot'},svg,T.avista);
+    var av=mk('rect',{x:X0,y:210,width:0,height:18,rx:2,'class':'g-col'},svg);
+    var avt=mk('text',{x:X0+6,y:223,'class':'g-tinta',opacity:0},svg,brl(META));
+    mk('text',{x:0,y:250,'class':'g-rot'},svg,T.proposta);
+    var pr=mk('rect',{x:X0,y:238,width:0,height:18,rx:2,'class':'g-cin'},svg);
+    var prR=mk('rect',{x:X0+META*SC,y:238,width:0,height:18,'class':'g-bad'},svg);
+    var prt=mk('text',{x:X0+6,y:251,'class':'g-val',opacity:0},svg,brl(TOTAL3));
+    var dif=mk('text',{x:356,y:272,'text-anchor':'end','class':'g-badtxt',opacity:0},svg,'+'+brl(TOTAL3-META));
+    function caixa(m){ return GUARD-ENTR+(SOBRA-PARC)*m; }
+    return {total:13500, draw:function(t){
+      var pa=cl(t/600), pe=cl((t-600)/800);
+      gA.setAttribute('width',GUARD*SA*pa); gAv.setAttribute('opacity',pa>=1?1:0);
+      eA.setAttribute('width',Math.min(GUARD,ENTR*pe)*SA);
+      eR.setAttribute('width',Math.max(0,ENTR*pe-GUARD)*SA); eAv.setAttribute('opacity',pe>=1?1:0);
+      falta.setAttribute('opacity',cl((t-1400)/300));
+      pm.setAttribute('opacity',cl((t-B0-BS)/300));
+      for(var m=0;m<=NPARC;m++){ var p=cl((t-B0-m*BS)/300); cols[m].setAttribute('height',-caixa(m)*SB*p); }
+      var pc=cl((t-C0)/500), pp=cl((t-C0-500)/700);
+      av.setAttribute('width',META*SC*pc); avt.setAttribute('opacity',pc>=1?1:0);
+      pr.setAttribute('width',Math.min(META,TOTAL3*pp)*SC); prR.setAttribute('width',Math.max(0,TOTAL3*pp-META)*SC);
+      prt.setAttribute('opacity',pp>=1?1:0); dif.setAttribute('opacity',pp>=1?1:0);
+      var leit;
+      if(t<B0) leit=T.l3a;
+      else if(t<C0){ var mm=Math.min(NPARC,Math.floor((t-B0)/BS)); leit=mm===0?T.l3m0:T.l3(mm,caixa(mm)); }
+      else leit=T.l3c;
+      return {leit:leit, fim:t>=C0+1200};
+    }};
+  }
+
+  var fab={'1':cena1,'2':cena2,'3':cena3};
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var c=fab[el.getAttribute('data-cena')](el.querySelector('svg'));
+    var s={el:el,c:c,leit:el.querySelector('[data-leit]'),btn:el.querySelector('[data-btn]'),t:0,vis:false,play:!reduz,total:c.total};
+    s.btn.onclick=function(){ if(reduz){ s.t=0; s.play=true; } else if(s.t>=s.total-1){ s.t=0; s.play=true; } else s.play=!s.play; s.btn.textContent=s.play?T.pausar:T.repetir; kick(); };
+    if(reduz){ s.btn.textContent=T.repetir; desenha(s,s.total-1); } else desenha(s,0);
+    return s;
+  });
+  function desenha(s,t){ var r=s.c.draw(t); if(s.leit.textContent!==r.leit) s.leit.textContent=r.leit; s.el.classList.toggle('fim',r.fim); }
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){ if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){ rodando=true; ult=performance.now(); requestAnimationFrame(loop); } }
+  function loop(now){ var dt=Math.min(64,now-ult); ult=now; var algum=false;
+    cenas.forEach(function(s){ if(!s.vis||!s.play) return; algum=true; s.t+=dt;
+      if(reduz&&s.t>=s.total-1){ s.t=s.total-1; s.play=false; s.btn.textContent=T.repetir; }
+      else if(s.t>=s.total) s.t=0;
+      desenha(s,s.t); });
+    if(algum) requestAnimationFrame(loop); else rodando=false; }
+  kick();
+})();
+</script>
 </body>
 </html>
